@@ -2,6 +2,8 @@
 
 Arduino UNO R4 WiFi trash can: opens the lid when a hand is near, measures how full the bin is, and reports to a small web dashboard.
 
+Dashboard: https://smartbin-t27.duckdns.org
+
 ```
 src/main.cpp     firmware (PlatformIO)
 server/          FastAPI + SQLite dashboard
