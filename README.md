@@ -7,8 +7,17 @@ Dashboard: https://smartbin-t27.duckdns.org
 ```
 src/main.cpp     firmware (PlatformIO)
 server/          FastAPI + SQLite dashboard
+deploy/          Docker + Caddy setup for the cloud server
 tools/           standalone hardware test sketch (Arduino IDE)
+docs/            design decisions (adr.md), test plan, runbook, bill of materials (bom.md)
 ```
+
+## What you need
+
+- The parts in [docs/bom.md](docs/bom.md)
+- [PlatformIO](https://platformio.org/install) (VS Code extension or CLI) for the firmware
+- Python 3.10 or newer for the server
+- Docker, only if you deploy to a cloud server
 
 ## Wiring
 
@@ -30,6 +39,7 @@ tools/           standalone hardware test sketch (Arduino IDE)
 ## Firmware
 
 1. Copy `include/secrets_example.h` to `include/secrets.h` and fill in the Wi-Fi (2.4 GHz), the server address and port, this kit's `DEVICE_ID` (`bin-1`, `bin-2`, ...: one per kit) and `DEVICE_HMAC_KEY`.
+   To run everything on your own computer, set `SERVER_ADDRESS` to your computer's IP and `SERVER_PORT` to `5001`. Generate the key with `python3 -c "import secrets; print(secrets.token_hex(32))"` and put the same key in `DEVICE_KEYS` in `server/.env` (see Server below).
 2. Build and upload with PlatformIO, then open the serial monitor (115200 baud):
    ```bash
    pio run -t upload
